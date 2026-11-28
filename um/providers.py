@@ -225,7 +225,7 @@ def providers_doc(reg: dict) -> str:
 def _tree(d: Path) -> dict[str, bytes]:
     if not d.is_dir():
         return {}
-    return {p.relative_to(d).as_posix(): p.read_bytes() for p in sorted(d.rglob("*"))
+    return {p.relative_to(d).as_posix(): p.read_bytes().replace(b"\r\n", b"\n") for p in sorted(d.rglob("*"))
             if p.is_file() and "__pycache__" not in p.parts}
 
 
@@ -235,7 +235,7 @@ def problems(root: Path = ROOT) -> list[str]:
         f = root / rel
         if not f.is_file():
             out.append(f"missing: {rel}")
-        elif f.read_text(encoding="utf-8") != content:
+        elif f.read_text(encoding="utf-8").replace("\r\n", "\n") != content:   # a CRLF checkout isn't stale
             out.append(f"stale: {rel}")
     src = _tree(root / "skills")
     for m in SKILL_MIRRORS:

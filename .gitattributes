@@ -1,3 +1,9 @@
+# Text is LF everywhere (generated provider files are compared byte for byte); binaries untouched
+* text=auto eol=lf
+*.png binary
+*.gif binary
+*.ttf binary
+*.ico binary
 # Shell scripts must stay LF: WSL bash cannot run CRLF scripts (a Windows checkout with core.autocrlf converts them)
 *.sh text eol=lf
 gradlew text eol=lf

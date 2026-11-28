@@ -24,5 +24,25 @@
     "game-assets",
     "mcp",
     "agent-skills"
-  ]
+  ],
+  "icon": "./docs/media/logo.png",
+  "privacyPolicyUrl": "https://github.com/Mosberg/unturned-modder/blob/main/docs/privacy.md",
+  "network": {
+    "hosts": [
+      "mcp.fal.ai",
+      "api.fal.ai",
+      "rest.fal.ai",
+      "queue.fal.run",
+      "v3.fal.media",
+      "fal.media",
+      "api.sprixen.com",
+      "api.voidless.dev",
+      "cdn.voidless.dev",
+      "github.com",
+      "api.github.com",
+      "raw.githubusercontent.com",
+      "localhost:1234",
+      "127.0.0.1:8188"
+    ]
+  }
 }

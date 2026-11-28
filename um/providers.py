@@ -90,8 +90,10 @@ def render(root: Path = ROOT) -> dict[str, str]:
     files["mcp.json"] = dump({"$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
                               "mcpServers": _mcp(reg, "agents")})
 
-    files[".claude-plugin/plugin.json"] = dump(_base(p, "name", "version", "description", "author", "homepage",
-                                                     "repository", "license", "keywords"))
+    files[".claude-plugin/plugin.json"] = dump({
+        **_base(p, "name", "version", "description", "author", "homepage", "repository", "license", "keywords"),
+        "icon": "./" + p["icon"], "privacyPolicyUrl": p["privacyPolicyUrl"],
+        "network": {"hosts": p["networkHosts"]}})
     files[".claude-plugin/marketplace.json"] = dump({
         "$schema": "https://code.claude.com/schemas/marketplace.json", "name": p["name"],
         "description": f"{p['displayName']} by {p['author']['name']}: skills, tools and a knowledge base for modding Unturned with AI agents.",

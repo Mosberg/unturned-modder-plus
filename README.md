@@ -84,7 +84,7 @@ unturned-modder/
                          .mcp.json mcp.json plugin.json gemini-extension.json opencode.json
 ```
 
-Each folder has a README that explains its purpose.
+Most folders have a README that explains their purpose; `bin/` and `agents/` are described in `docs/architecture.md` (files there become commands and agents).
 
 ## Install
 
@@ -153,6 +153,11 @@ working slice, make the assets, verify in the real game offline, record it, pack
 - **Never send models** game binaries, decompiled code, saves or keys.
 
 Full reasoning: [`skills/mod-any-game/references/safety.md`](skills/mod-any-game/references/safety.md).
+
+## Privacy
+
+No telemetry and no server of its own: data goes only to the service a command calls (fal, Sprixen,
+Voidless, GitHub) or stays on your machine (LM Studio, ComfyUI). Details: [`docs/privacy.md`](docs/privacy.md).
 
 ## Knowledge base
 

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://code.claude.com/schemas/marketplace.json",
+  "name": "unturned-modder",
+  "description": "Unturned Modder by Mosberg: skills, tools and a knowledge base for modding Unturned with AI agents.",
+  "owner": {
+    "name": "Mosberg",
+    "url": "https://github.com/Mosberg"
+  },
+  "plugins": [
+    {
+      "name": "unturned-modder",
+      "source": "./",
+      "description": "Unturned Modder by Mosberg: an extensible AI modding platform for Unturned. U3-SDK items, vehicles and custom animals, masterbundle builds through a Unity editor bridge, local LM Studio LLM/VLM offload, fal-generated art/3D/audio, single-player in-game testing, and a multi-game modding toolkit and knowledge base."
+    }
+  ]
+}

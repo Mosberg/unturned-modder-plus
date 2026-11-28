@@ -1,0 +1,4 @@
+displayName = Fal Arsenal
+author = unturned-modder
+version = 0.1
+side = Both

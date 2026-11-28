@@ -1,0 +1,13 @@
+{
+  "name": "unturned-modder",
+  "version": "0.3.0",
+  "type": "module",
+  "description": "OpenCode plugin for unturned-modder: exposes the um CLI as a tool and registers the fal MCP server.",
+  "license": "MIT",
+  "author": "Mosberg",
+  "repository": "https://github.com/Mosberg/unturned-modder",
+  "exports": "./index.ts",
+  "peerDependencies": {
+    "@opencode/plugin": "*"
+  }
+}

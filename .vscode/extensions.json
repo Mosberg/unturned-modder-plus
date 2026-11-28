@@ -1,0 +1,20 @@
+{
+  "recommendations": [
+    "anthropic.claude-code",
+    "saoudrizwan.claude-dev",
+    "github.copilot-chat",
+    "google.geminicodeassist",
+    "openai.chatgpt",
+    "bierner.markdown-mermaid",
+    "ms-python.python",
+    "ms-python.vscode-pylance",
+    "charliermarsh.ruff",
+    "ms-vscode.powershell",
+    "usernamehw.errorlens",
+    "editorconfig.editorconfig",
+    "mhutchie.git-graph",
+    "yzhang.markdown-all-in-one",
+    "redhat.vscode-yaml",
+    "github.vscode-github-actions"
+  ]
+}

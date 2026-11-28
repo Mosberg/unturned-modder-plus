@@ -1,0 +1,31 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/hooks/add-to-path.sh\" \"$CLAUDE_PROJECT_DIR\""
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Read(./.venv/**)",
+      "Read(./.code-review-graph/**)",
+      "Read(./uv.lock)",
+      "Read(./knowledge/index.json)",
+      "Read(./scratch/**)",
+      "Read(./**/*.mkv)",
+      "Read(./**/*.audio.raw)",
+      "Read(./extension/node_modules/**)",
+      "Read(./extension/out/**)",
+      "Read(./.agents/skills/**)",
+      "Read(./.clinerules/**)",
+      "Read(./.cursor/rules/**)"
+    ]
+  }
+}

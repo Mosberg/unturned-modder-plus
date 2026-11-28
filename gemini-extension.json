@@ -1,0 +1,22 @@
+{
+  "name": "unturned-modder",
+  "version": "0.3.0",
+  "description": "Unturned Modder by Mosberg: an extensible AI modding platform for Unturned. U3-SDK items, vehicles and custom animals, masterbundle builds through a Unity editor bridge, local LM Studio LLM/VLM offload, fal-generated art/3D/audio, single-player in-game testing, and a multi-game modding toolkit and knowledge base.",
+  "contextFileName": "AGENTS.md",
+  "mcpServers": {
+    "fal": {
+      "httpUrl": "https://mcp.fal.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${FAL_KEY}"
+      }
+    }
+  },
+  "settings": [
+    {
+      "name": "fal API key",
+      "description": "Key for fal (https://fal.ai/dashboard/keys): assets via the MCP server and `um fal`.",
+      "envVar": "FAL_KEY",
+      "sensitive": true
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "um: tests (as CI)", "type": "shell", "command": "uv run --with pytest pytest -q tests",
+      "group": { "kind": "test", "isDefault": true }, "problemMatcher": [] },
+    { "label": "um: kb check --index (as CI)", "type": "shell", "command": "bash bin/um kb check --index", "problemMatcher": [] },
+    { "label": "um: publish check (as CI)", "type": "shell", "command": "bash bin/um publish check .", "problemMatcher": [] },
+    { "label": "um: all CI checks", "dependsOn": ["um: tests (as CI)", "providers: check (as CI)", "um: kb check --index (as CI)", "um: publish check (as CI)"],
+      "dependsOrder": "sequence", "problemMatcher": [] },
+    { "label": "providers: sync (registry -> manifests, MCP configs, rules, skill mirrors)", "type": "shell",
+      "command": "bash bin/um providers sync", "problemMatcher": [] },
+    { "label": "providers: check (as CI)", "type": "shell", "command": "bash bin/um providers check", "problemMatcher": [] },
+    { "label": "u3: Unturned doctor", "type": "shell",
+      "command": "python scripts/u3_sdk_tool.py doctor --sdk-dir \"${input:sdkDir}\"", "problemMatcher": [] },
+    { "label": "ext: compile VS Code extension", "type": "shell", "command": "npm install && npm run compile",
+      "options": { "cwd": "${workspaceFolder}/extension" }, "problemMatcher": ["$tsc"] },
+    { "label": "lm: LM Studio doctor", "type": "shell",
+      "command": "python scripts/lmstudio_tool.py doctor", "problemMatcher": [] },
+    { "label": "lm: ask local model (selection or prompt)", "type": "shell",
+      "command": "python scripts/lmstudio_tool.py chat \"${input:lmPrompt}\" --stream",
+      "problemMatcher": [] },
+    { "label": "lm: digest a log (local)", "type": "shell",
+      "command": "python scripts/lmstudio_tool.py digest \"${input:lmFile}\" --grep \"error|exception|warn|fail\"",
+      "problemMatcher": [] },
+    { "label": "lm: delegate a task to Cline (local, worktree)", "type": "shell",
+      "command": "python scripts/lmstudio_tool.py delegate \"${input:lmPrompt}\" --cwd \"${workspaceFolder}\" --worktree",
+      "problemMatcher": [] },
+    { "label": "lm: offload savings", "type": "shell",
+      "command": "python scripts/lmstudio_tool.py savings", "problemMatcher": [] },
+    { "label": "graph: update code-review-graph", "type": "shell", "command": "code-review-graph update", "problemMatcher": [] }
+  ],
+  "inputs": [
+    { "id": "lmPrompt", "type": "promptString", "description": "Prompt for the local LM Studio model" },
+    { "id": "lmFile", "type": "promptString", "description": "File to digest", "default": "Logs/Client.log" },
+    { "id": "sdkDir", "type": "promptString", "description": "U3-SDK clone", "default": "../U3-SDK" }
+  ]
+}

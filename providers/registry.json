@@ -1,0 +1,134 @@
+{
+  "$comment": "Single source of truth for every AI provider integration. Edit this file, then run `um providers sync`; `um providers check` (CI and tests) fails when a generated file is stale. Generated files carry no hand edits.",
+  "plugin": {
+    "name": "unturned-modder",
+    "displayName": "Unturned Modder",
+    "version": "0.3.0",
+    "description": "Unturned Modder by Mosberg: an extensible AI modding platform for Unturned. U3-SDK items, vehicles and custom animals, masterbundle builds through a Unity editor bridge, local LM Studio LLM/VLM offload, fal-generated art/3D/audio, single-player in-game testing, and a multi-game modding toolkit and knowledge base.",
+    "shortDescription": "Mod Unturned with AI agents",
+    "author": { "name": "Mosberg", "url": "https://github.com/Mosberg" },
+    "homepage": "https://github.com/Mosberg/unturned-modder",
+    "repository": "https://github.com/Mosberg/unturned-modder",
+    "license": "MIT",
+    "category": "Developer Tools",
+    "brandColor": "#FF3CD2",
+    "logo": "docs/media/logo.png",
+    "composerIcon": "docs/media/logo-128.png",
+    "keywords": ["unturned", "u3-sdk", "unity", "game-modding", "modding", "reverse-engineering", "knowledge-base",
+                 "lm-studio", "local-llm", "bepinex", "fal", "game-assets", "mcp", "agent-skills"],
+    "defaultPrompts": [
+      "Make a new Unturned gun with the U3-SDK and build its masterbundle",
+      "Add a custom animal to Unturned and test it in single-player",
+      "Search the knowledge base for Unturned and Unity modding notes"
+    ]
+  },
+  "mcpServers": {
+    "fal": {
+      "url": "https://mcp.fal.ai/mcp",
+      "tokenEnv": "FAL_KEY",
+      "keyHelp": "Key for fal (https://fal.ai/dashboard/keys): assets via the MCP server and `um fal`.",
+      "purpose": "Generated sprites, textures, 3D models, rigs, SFX, music and video (see the fal-assets skill)"
+    }
+  },
+  "capabilities": {
+    "agent": "Coding agents that read the repo's instructions and skills and run its tools",
+    "assistant": "IDE chat assistants that read instruction files and MCP servers",
+    "local": "Models that run on this PC: no API key, no cloud usage",
+    "inference": "Model endpoints that other agents or the um CLI call",
+    "generic": "Open formats any agent can read"
+  },
+  "providers": [
+    {
+      "id": "claude", "name": "Claude Code", "vendor": "Anthropic", "capability": "agent", "status": "supported",
+      "marketplace": "https://marketplace.visualstudio.com/items?itemName=anthropic.claude-code",
+      "instructions": "CLAUDE.md (imports AGENTS.md)", "skills": ".claude/skills/", "mcp": ".mcp.json",
+      "plugin": ".claude-plugin/", "agents": "agents/ (plugin only)", "hooks": "hooks/hooks.json, .claude/settings.json",
+      "install": "/plugin marketplace add Mosberg/unturned-modder, then /plugin install unturned-modder@unturned-modder"
+    },
+    {
+      "id": "codex", "name": "OpenAI Codex", "vendor": "OpenAI", "capability": "agent", "status": "supported",
+      "marketplace": "https://marketplace.visualstudio.com/items?itemName=openai.chatgpt",
+      "instructions": "AGENTS.md", "skills": ".agents/skills/", "mcp": ".codex/config.toml",
+      "plugin": ".codex-plugin/, .agents/plugins/marketplace.json",
+      "install": "codex plugin marketplace add Mosberg/unturned-modder, then codex plugin add unturned-modder@unturned-modder"
+    },
+    {
+      "id": "gemini", "name": "Gemini CLI / Code Assist", "vendor": "Google", "capability": "agent", "status": "supported",
+      "marketplace": "https://marketplace.visualstudio.com/items?itemName=Google.geminicodeassist",
+      "instructions": "GEMINI.md (imports AGENTS.md)", "skills": ".agents/skills/", "mcp": "gemini-extension.json",
+      "plugin": "gemini-extension.json",
+      "install": "gemini extensions install https://github.com/Mosberg/unturned-modder"
+    },
+    {
+      "id": "cline", "name": "Cline", "vendor": "Cline", "capability": "agent", "status": "supported",
+      "marketplace": "https://marketplace.visualstudio.com/items?itemName=saoudrizwan.claude-dev",
+      "instructions": ".clinerules/unturned-modder.md", "skills": "skills/ (read on demand)",
+      "notes": "Runs headless on LM Studio for `um local delegate` (see the lmstudio skill)",
+      "install": "Open the clone in VS Code with Cline installed"
+    },
+    {
+      "id": "cursor", "name": "Cursor", "vendor": "Anysphere", "capability": "agent", "status": "supported",
+      "marketplace": "https://cursor.com",
+      "instructions": ".cursor/rules/unturned-modder.mdc, AGENTS.md", "skills": ".agents/skills/", "mcp": ".cursor/mcp.json",
+      "plugin": ".cursor-plugin/",
+      "install": "Clone the repo and open it in Cursor"
+    },
+    {
+      "id": "opencode", "name": "OpenCode", "vendor": "SST", "capability": "agent", "status": "supported",
+      "marketplace": "https://opencode.ai",
+      "instructions": "AGENTS.md", "skills": "skills/", "mcp": "opencode.json", "plugin": "plugins/opencode/",
+      "install": "Clone the repo and start opencode inside it"
+    },
+    {
+      "id": "antigravity", "name": "Google Antigravity", "vendor": "Google", "capability": "agent", "status": "instructions-only",
+      "marketplace": "https://marketplace.visualstudio.com/items?itemName=Google.google-antigravity",
+      "instructions": "AGENTS.md, GEMINI.md", "skills": ".agents/skills/",
+      "notes": "No dedicated config yet; uses the shared instruction files",
+      "install": "Clone the repo and open it in Antigravity"
+    },
+    {
+      "id": "copilot", "name": "GitHub Copilot Chat", "vendor": "GitHub", "capability": "assistant", "status": "supported",
+      "marketplace": "https://marketplace.visualstudio.com/items?itemName=GitHub.copilot-chat",
+      "instructions": ".github/copilot-instructions.md, AGENTS.md", "skills": ".agents/skills/", "mcp": ".vscode/mcp.json (empty on purpose)",
+      "notes": "fal is left out of .vscode/mcp.json: without FAL_KEY the header is sent literally and the server rejects it",
+      "install": "Enable chat.plugins.enabled, run Chat: Install Plugin From Source, enter the repo URL"
+    },
+    {
+      "id": "sixth", "name": "Sixth AI", "vendor": "Sixth", "capability": "assistant", "status": "instructions-only",
+      "marketplace": "https://marketplace.visualstudio.com/items?itemName=Sixth.sixth-ai",
+      "instructions": "AGENTS.md", "notes": "No dedicated config yet",
+      "install": "Open the clone in VS Code with Sixth installed"
+    },
+    {
+      "id": "lmstudio", "name": "LM Studio", "vendor": "Element Labs", "capability": "local", "status": "supported",
+      "marketplace": "https://lmstudio.ai",
+      "instructions": "skills/lmstudio/SKILL.md", "tool": "um local (scripts/lmstudio_tool.py)",
+      "notes": "Chat, vision QA, log digests and Cline delegation on local models; the offload target for cloud agents",
+      "install": "Install LM Studio, load a model, start the server on localhost:1234, run `um local doctor`"
+    },
+    {
+      "id": "comfyui", "name": "ComfyUI", "vendor": "Comfy Org", "capability": "local", "status": "supported",
+      "marketplace": "https://www.comfy.org",
+      "instructions": "skills/fal-assets/SKILL.md", "tool": "um comfy",
+      "install": "Run a ComfyUI server, then `um comfy status`"
+    },
+    {
+      "id": "fal", "name": "fal", "vendor": "fal.ai", "capability": "inference", "status": "supported",
+      "marketplace": "https://fal.ai",
+      "instructions": "skills/fal-assets/SKILL.md", "tool": "um fal, fal MCP server", "mcp": "all MCP configs above",
+      "install": "um fal key set"
+    },
+    {
+      "id": "nvidia-nim", "name": "NVIDIA NIM", "vendor": "NVIDIA", "capability": "inference", "status": "planned",
+      "marketplace": "https://build.nvidia.com",
+      "notes": "OpenAI-compatible endpoints; a `um local --base-url` style bridge is the intended route",
+      "install": "Not wired up yet"
+    },
+    {
+      "id": "agents", "name": "Agent Plugins (open format)", "vendor": "agent-plugins.org", "capability": "generic", "status": "supported",
+      "marketplace": "https://agent-plugins.org",
+      "instructions": "AGENTS.md", "skills": "skills/", "mcp": "mcp.json", "plugin": "plugin.json",
+      "install": "Any agent that reads AGENTS.md or the Agent Skills format"
+    }
+  ]
+}

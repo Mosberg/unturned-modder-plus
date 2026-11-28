@@ -1,0 +1,52 @@
+{
+  "name": "unturned-modder",
+  "displayName": "Unturned Modder",
+  "description": "Run the Unturned Modder toolkit from VS Code: U3-SDK doctor and validation, knowledge-base search, local LM Studio offload, provider config sync and the CI checks.",
+  "version": "0.3.0",
+  "publisher": "mosberg",
+  "license": "MIT",
+  "private": true,
+  "repository": { "type": "git", "url": "https://github.com/Mosberg/unturned-modder" },
+  "engines": { "vscode": "^1.90.0" },
+  "categories": ["Other", "AI"],
+  "keywords": ["unturned", "u3-sdk", "modding", "lm-studio", "mcp"],
+  "main": "./out/extension.js",
+  "activationEvents": ["workspaceContains:providers/registry.json"],
+  "contributes": {
+    "commands": [
+      { "command": "unturnedModder.doctor", "title": "Doctor (Unturned, U3-SDK, LM Studio)", "category": "Unturned Modder" },
+      { "command": "unturnedModder.validate", "title": "Validate a Mod Folder", "category": "Unturned Modder" },
+      { "command": "unturnedModder.kbSearch", "title": "Search the Knowledge Base", "category": "Unturned Modder" },
+      { "command": "unturnedModder.openSkill", "title": "Open a Skill", "category": "Unturned Modder" },
+      { "command": "unturnedModder.localDigest", "title": "Digest a File with the Local Model", "category": "Unturned Modder" },
+      { "command": "unturnedModder.localDelegate", "title": "Delegate a Task to Cline on LM Studio", "category": "Unturned Modder" },
+      { "command": "unturnedModder.localSavings", "title": "Show Local Offload Savings", "category": "Unturned Modder" },
+      { "command": "unturnedModder.providersSync", "title": "Sync Provider Configs", "category": "Unturned Modder" },
+      { "command": "unturnedModder.checks", "title": "Run All CI Checks", "category": "Unturned Modder" }
+    ],
+    "configuration": {
+      "title": "Unturned Modder",
+      "properties": {
+        "unturnedModder.root": {
+          "type": "string",
+          "default": "",
+          "description": "Path of the unturned-modder clone. Empty: the first workspace folder that contains providers/registry.json."
+        },
+        "unturnedModder.sdkDir": {
+          "type": "string",
+          "default": "",
+          "description": "Path of your U3-SDK clone, passed to `um u3 doctor --sdk-dir`."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.90.0",
+    "typescript": "^5.4.0"
+  }
+}

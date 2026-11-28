@@ -1,0 +1,46 @@
+{
+  // Keep the editor, file watcher, search and Pylance away from generated/vendor trees: faster indexing,
+  // and fewer files for AI agents to wander into.
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.pytest_cache": true,
+    "**/*.pyc": true
+  },
+  "files.watcherExclude": {
+    "**/.venv/**": true,
+    "**/.code-review-graph/**": true,
+    "**/scratch/**": true,
+    "**/*.mkv": true
+  },
+  "search.exclude": {
+    "**/.venv": true,
+    "**/.code-review-graph": true,
+    "**/uv.lock": true,
+    "knowledge/index.json": true,
+    ".claude/skills": true,
+    ".agents/skills": true,
+    ".clinerules": true,
+    ".cursor/rules": true,
+    ".github/copilot-instructions.md": true,
+    "extension/out": true,
+    "extension/node_modules": true
+  },
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "python.analysis.typeCheckingMode": "standard",
+  "python.analysis.diagnosticMode": "openFilesOnly",
+  "python.analysis.exclude": ["**/.venv", "**/scratch", "**/.code-review-graph"],
+  "python.testing.pytestEnabled": true,
+  "python.testing.pytestArgs": ["tests", "-q"],
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": false,
+    "editor.codeActionsOnSave": { "source.organizeImports.ruff": "never" }
+  },
+  // Skills/knowledge are hand-wrapped Markdown checked by `um kb check`; don't let Prettier rewrap them.
+  "[markdown]": { "editor.formatOnSave": false, "files.trimTrailingWhitespace": false },
+  "[powershell]": { "editor.formatOnSave": false },
+  "files.associations": { "*.ps1": "powershell", "MODLOG.md": "markdown" },
+  "editor.rulers": [110],
+  "git.branchProtection": ["main"],
+  "git.branchProtectionPrompt": "alwaysCommitToNewBranch"
+}

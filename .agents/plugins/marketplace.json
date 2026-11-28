@@ -1,0 +1,20 @@
+{
+  "name": "unturned-modder",
+  "interface": {
+    "displayName": "Unturned Modder"
+  },
+  "plugins": [
+    {
+      "name": "unturned-modder",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/Mosberg/unturned-modder.git"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "name": "unturned-modder",
+  "version": "0.3.0",
+  "description": "Unturned Modder by Mosberg: an extensible AI modding platform for Unturned. U3-SDK items, vehicles and custom animals, masterbundle builds through a Unity editor bridge, local LM Studio LLM/VLM offload, fal-generated art/3D/audio, single-player in-game testing, and a multi-game modding toolkit and knowledge base.",
+  "author": {
+    "name": "Mosberg",
+    "url": "https://github.com/Mosberg"
+  },
+  "homepage": "https://github.com/Mosberg/unturned-modder",
+  "repository": "https://github.com/Mosberg/unturned-modder",
+  "license": "MIT",
+  "keywords": [
+    "unturned",
+    "u3-sdk",
+    "unity",
+    "game-modding",
+    "modding",
+    "reverse-engineering",
+    "knowledge-base",
+    "lm-studio",
+    "local-llm",
+    "bepinex",
+    "fal",
+    "game-assets",
+    "mcp",
+    "agent-skills"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Unturned Modder",
+    "shortDescription": "Mod Unturned with AI agents",
+    "longDescription": "Unturned Modder by Mosberg: an extensible AI modding platform for Unturned. U3-SDK items, vehicles and custom animals, masterbundle builds through a Unity editor bridge, local LM Studio LLM/VLM offload, fal-generated art/3D/audio, single-player in-game testing, and a multi-game modding toolkit and knowledge base.",
+    "developerName": "Mosberg",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/Mosberg/unturned-modder",
+    "defaultPrompt": [
+      "Make a new Unturned gun with the U3-SDK and build its masterbundle",
+      "Add a custom animal to Unturned and test it in single-player",
+      "Search the knowledge base for Unturned and Unity modding notes"
+    ],
+    "brandColor": "#FF3CD2",
+    "composerIcon": "./docs/media/logo-128.png",
+    "logo": "./docs/media/logo.png",
+    "screenshots": []
+  }
+}

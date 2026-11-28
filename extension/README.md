@@ -25,6 +25,8 @@ Settings: `unturnedModder.root` (the clone; default the workspace folder with `p
 cd extension
 npm ci
 npm run compile          # out/extension.js
+npx @vscode/vsce package --no-dependencies --allow-missing-repository   # unturned-modder-<version>.vsix
+code --install-extension unturned-modder-*.vsix
 ```
 
 Press F5 in VS Code with this folder open to start an Extension Development Host. The version follows
